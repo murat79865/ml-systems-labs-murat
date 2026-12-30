@@ -80,7 +80,7 @@ Latency protocol: one normalised test image, `model.eval()` and `torch.no_grad()
 
 ## 6. Discussion
 
-1. **Which variants are a success.** Baseline, float32, INT8 dynamic (Linear layers), INT8 static (whole network), Structured pruning, float32, Structured pruning + INT8 static meet every target.
+1. **Which variants are a success.** All 5 variants meet every target, so the choice between them is made on size, speed and accuracy together, not on the limits alone.
 
 2. **Size is the constraint INT8 changes most.** Float32 weights take 4 bytes and INT8 weights 1 byte, so static quantization makes the file 3.9× smaller (scales, zero-points and the file format keep it a little below an exact 4×). Structured pruning removes 54% of the parameters, and the two methods stack: pruned + INT8 is 0.331 MB.
 
@@ -88,7 +88,13 @@ Latency protocol: one normalised test image, `model.eval()` and `torch.no_grad()
 
 4. **Accuracy cost.** Static INT8 changed macro F1 by -0.02 points; the per-class table shows whether the loss is spread evenly or concentrated in a few classes, which the average alone would hide. Pruning costs accuracy at first (macro F1 0.0049 before fine-tuning) and fine-tuning recovers most of it.
 
-5. **Limitations.** GTSRB contains pre-cropped signs from German roads only; a real dashcam also needs a detector to find the sign, and other countries, night scenes, rain and motion blur are under-represented. The latency was measured on a laptop CPU, not on dashcam hardware; the 1-thread number is the closer estimate.
+5. **Dynamic INT8 is smaller but not faster.** It quantizes only the Linear layers (2.713 → 1.110 MB, because most weights are in fc1), but the convolutions, where almost all the computation happens, stay in float32, and every Linear call adds a quantize/dequantize step for the activations. Its latency is therefore slightly worse than float32 (1.281 vs 1.155 ms). Only static quantization, which keeps the whole network in INT8, gives the speed-up.
+
+6. **Quantization beats pruning for this model.** Pruning half of the filters left 46% of the parameters and cut the single-thread latency to 1.142 ms, but even after fine-tuning it lost 2.2 macro-F1 points and is still larger (1.247 MB) than the static INT8 model (0.700 MB), which lost 0.02 points. Pruning + INT8 is the smallest model (0.331 MB) but carries the pruning accuracy loss. The planned optimisation from the proposal - post-training INT8 quantization - is therefore the right choice here.
+
+7. **Why the pruned network collapses before fine-tuning.** Removing half of the filters in every layer at once changes the input of every following layer, so the BatchNorm statistics and the learned features no longer match: test accuracy falls to 0.72%, below the 2.3% of random guessing. The kept filters still carry what was learned: after one fine-tuning epoch the validation macro F1 is 0.9868, while training from scratch reached only 0.5773 after its first epoch. Gradual pruning (smaller steps with fine-tuning in between) would avoid the collapse.
+
+8. **Limitations.** GTSRB contains pre-cropped signs from German roads only; a real dashcam also needs a detector to find the sign, and other countries, night scenes, rain and motion blur are under-represented. The latency was measured on a laptop CPU, not on dashcam hardware; the 1-thread number is the closer estimate.
 
 ## 7. Conclusions
 
@@ -98,7 +104,7 @@ Latency protocol: one normalised test image, `model.eval()` and `torch.no_grad()
 
 ## 8. Reproducibility
 
-Hardware: Intel64 Family 6 Model 141 Stepping 1, GenuineIntel, 12 logical CPUs, Windows 10; Python 3.11.8, PyTorch 2.3.1+cpu. Package versions: `results/versions.txt`.
+Hardware: Intel64 Family 6 Model 141 Stepping 1, GenuineIntel, 12 logical CPUs, Windows 10; Python 3.11.8, PyTorch 2.3.1+cpu. Package versions: `results/versions.txt` (it compares against the full course `requirements.txt`; only the packages the project imports were installed, so the others are listed as not installed).
 
 ```bash
 python project/src/run_all.py     # data -> train -> evaluate -> optimise -> this report

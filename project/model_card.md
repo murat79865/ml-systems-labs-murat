@@ -28,7 +28,7 @@ Latency measured on Intel64 Family 6 Model 141 Stepping 1, GenuineIntel (Windows
 ## Limitations and risks
 - Trained only on German signs, mostly in daylight; other countries' signs, night, rain, snow, heavy motion blur and partly covered signs are under-represented, so accuracy there is unknown and likely lower.
 - Works on crops: it needs a separate sign detector in a real dashcam, and a crop that contains no sign is still forced into one of the 43 classes (there is no 'no sign' class).
-- Weakest classes on the test set: Double curve, Roundabout mandatory, Pedestrians. Speed-limit signs that differ only in their number are the most common confusions, and a wrong speed limit is the most likely harmful error.
+- Weakest classes on the test set: Double curve, Roundabout mandatory, Pedestrians. Most frequent confusions: Priority road → Yield (20); General caution → Pedestrians (15); General caution → Road work (15). Confusing a priority or warning sign with another sign can give the driver a wrong warning, so these classes need more data.
 - Quantization can hurt some classes more than the average shows; check `results/per_class_f1_variants.csv` before replacing the model.
 
 ## Recommendations

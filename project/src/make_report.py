@@ -222,9 +222,13 @@ def main() -> None:
                                ("latency", "meets_latency"), ("size", "meets_size")) if r[k] != "True"]
         if miss:
             fails.append(f"{VARIANT_LABEL.get(r['variant'], r['variant'])} misses {', '.join(miss)}")
-    add("1. **Which variants are a success.** "
-        + (f"{', '.join(meets)} meet every target." if meets else "No variant meets every target.")
-        + (f" {'; '.join(fails)}." if fails else "") + "\n")
+    if len(meets) == len(variants):
+        add(f"1. **Which variants are a success.** All {len(variants)} variants meet every target, so the choice "
+            "between them is made on size, speed and accuracy together, not on the limits alone.\n")
+    else:
+        add("1. **Which variants are a success.** "
+            + (f"{'; '.join(meets)} meet every target." if meets else "No variant meets every target.")
+            + (f" {'; '.join(fails)}." if fails else "") + "\n")
     add(f"2. **Size is the constraint INT8 changes most.** Float32 weights take 4 bytes and INT8 weights 1 byte, so "
         f"static quantization makes the file {size_ratio:.1f}× smaller"
         + (" (scales, zero-points and the file format keep it a little below an exact 4×)" if size_ratio < 4 else "")
@@ -244,7 +248,36 @@ def main() -> None:
         f"whether the loss is spread evenly or concentrated in a few classes, which the average alone would hide. "
         f"Pruning costs accuracy at first (macro F1 {f(ps['test_macro_f1_before_finetune'])} before fine-tuning) and "
         f"fine-tuning recovers most of it.\n")
-    add("5. **Limitations.** GTSRB contains pre-cropped signs from German roads only; a real dashcam also needs a "
+    dyn = v["int8_dynamic"]
+    if float(dyn["latency_ms_p50"]) > float(base["latency_ms_p50"]):
+        add(f"5. **Dynamic INT8 is smaller but not faster.** It quantizes only the Linear layers "
+            f"({f(base['size_mb'], 3)} → {f(dyn['size_mb'], 3)} MB, because most weights are in fc1), but the "
+            f"convolutions, where almost all the computation happens, stay in float32, and every Linear call adds a "
+            f"quantize/dequantize step for the activations. Its latency is therefore slightly worse than float32 "
+            f"({f(dyn['latency_ms_p50'], 3)} vs {f(base['latency_ms_p50'], 3)} ms). Only static quantization, which "
+            f"keeps the whole network in INT8, gives the speed-up.\n")
+    else:
+        add(f"5. **Dynamic vs static INT8.** Dynamic quantization of the Linear layers gives "
+            f"{f(dyn['size_mb'], 3)} MB and {f(dyn['latency_ms_p50'], 3)} ms; static quantization of the whole "
+            f"network gives {f(st['size_mb'], 3)} MB and {f(st['latency_ms_p50'], 3)} ms.\n")
+    pf = v["pruned_fp32"]
+    pr_drop = (float(base["macro_f1"]) - float(pf["macro_f1"])) * 100
+    ft_log = read_csv(RESULTS_DIR / "pruning_finetune_log.csv")
+    add(f"6. **Quantization beats pruning for this model.** Pruning half of the filters left "
+        f"{100 * ps['params_after'] / ps['params_before']:.0f}% of the parameters and cut the single-thread latency "
+        f"to {f(pf['latency_ms_p50_1thread'], 3)} ms, but even after fine-tuning it lost {pr_drop:.1f} macro-F1 "
+        f"points and is still larger ({f(pf['size_mb'], 3)} MB) than the static INT8 model "
+        f"({f(st['size_mb'], 3)} MB), which lost {f1_drop:.2f} points. Pruning + INT8 is the smallest model "
+        f"({f(v['pruned_int8']['size_mb'], 3)} MB) but carries the pruning accuracy loss. The planned optimisation "
+        f"from the proposal - post-training INT8 quantization - is therefore the right choice here.\n")
+    add(f"7. **Why the pruned network collapses before fine-tuning.** Removing half of the filters in every layer "
+        f"at once changes the input of every following layer, so the BatchNorm statistics and the learned features "
+        f"no longer match: test accuracy falls to {pct(ps['test_accuracy_before_finetune'])}, below the "
+        f"{100 / 43:.1f}% of random guessing. The kept filters still carry what was learned: after one "
+        f"fine-tuning epoch the validation macro F1 is {f(ft_log[0]['val_macro_f1'])}, while training from scratch "
+        f"reached only {f(log[0]['val_macro_f1'])} after its first epoch. Gradual pruning (smaller steps with "
+        f"fine-tuning in between) would avoid the collapse.\n")
+    add("8. **Limitations.** GTSRB contains pre-cropped signs from German roads only; a real dashcam also needs a "
         "detector to find the sign, and other countries, night scenes, rain and motion blur are under-represented. "
         "The latency was measured on a laptop CPU, not on dashcam hardware; the 1-thread number is the closer "
         "estimate.\n")
@@ -260,7 +293,9 @@ def main() -> None:
 
     add("## 8. Reproducibility\n")
     add(f"Hardware: {hw['cpu']}, {hw['logical_cpus']} logical CPUs, {hw['os']}; Python {hw['python']}, "
-        f"PyTorch {hw['torch']}. Package versions: `results/versions.txt`.\n")
+        f"PyTorch {hw['torch']}. Package versions: `results/versions.txt` (it compares against the full course "
+        f"`requirements.txt`; only the packages the project imports were installed, so the others are listed as "
+        f"not installed).\n")
     add("```bash\npython project/src/run_all.py     # data -> train -> evaluate -> optimise -> this report\n```\n")
     add("| Step | Script | Main outputs |\n|---|---|---|")
     add("| 1 Data download, cache, validation | `src/validate_data.py` | `data_validation.json`, `class_counts.csv` |")
@@ -302,8 +337,9 @@ def main() -> None:
     M.append("- Works on crops: it needs a separate sign detector in a real dashcam, and a crop that contains no sign "
              "is still forced into one of the 43 classes (there is no 'no sign' class).")
     weakest = ", ".join(w["name"] for w in bt["worst_classes"][:3])
-    M.append(f"- Weakest classes on the test set: {weakest}. Speed-limit signs that differ only in their number are "
-             f"the most common confusions, and a wrong speed limit is the most likely harmful error.")
+    conf = "; ".join(f"{p['true']} → {p['predicted']} ({p['count']})" for p in bt["most_confused_pairs"][:3])
+    M.append(f"- Weakest classes on the test set: {weakest}. Most frequent confusions: {conf}. Confusing a priority "
+             f"or warning sign with another sign can give the driver a wrong warning, so these classes need more data.")
     M.append("- Quantization can hurt some classes more than the average shows; check "
              "`results/per_class_f1_variants.csv` before replacing the model.\n")
     M.append("## Recommendations")
