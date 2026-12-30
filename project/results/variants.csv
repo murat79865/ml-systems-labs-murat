@@ -1,0 +1,6 @@
+variant,params,accuracy,macro_f1,agreement_with_fp32,size_mb,latency_ms_p50,latency_ms_p95,latency_ms_p50_1thread,threads,meets_f1,meets_accuracy,meets_latency,meets_size,meets_all,channels
+fp32,675339,0.97751,0.96926,1.0,2.7126,1.1549,1.3954,1.9742,6,True,True,True,True,True,32-32-64-64-128
+int8_dynamic,,0.97728,0.96887,0.99937,1.1103,1.2808,1.5876,2.0957,6,True,True,True,True,True,32-32-64-64-128
+int8_static,,0.97775,0.96905,0.99604,0.7004,0.6555,0.9018,1.1077,6,True,True,True,True,True,32-32-64-64-128
+pruned_fp32,308763,0.96358,0.9477,0.96532,1.2471,0.7252,0.8919,1.1421,6,True,True,True,True,True,16-16-32-32-64
+pruned_int8,,0.96271,0.94699,0.96421,0.331,0.7872,1.0025,0.868,6,True,True,True,True,True,16-16-32-32-64

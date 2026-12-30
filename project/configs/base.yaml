@@ -1,0 +1,53 @@
+# Individual project - real-time traffic-sign recognition for a low-cost dashcam (GTSRB, 43 classes).
+# One config object for the whole project, in the same style as the Lab 6 pipeline.
+# Override a key from the command line: python project/src/train.py --set epochs=5 optimizer.lr=0.002
+seed: 42
+run_name: baseline-cnn
+epochs: 15
+device: cpu
+
+data:
+  dataset: GTSRB
+  root: data                # git-ignored folder at the repository root (torchvision downloads here)
+  image_size: 32            # images are resized to 32 x 32 RGB
+  val_fraction: 0.10        # stratified validation split taken from the official training split
+  batch_size: 128
+  num_workers: 0
+  augment: true             # small rotation / shift / scale + brightness-contrast jitter; no flips
+
+model:
+  name: traffic_cnn         # 3 conv blocks (32-32 | 64-64 | 128) with BatchNorm + 256-unit head
+  channels: [32, 32, 64, 64, 128]
+  hidden: 256
+  dropout: 0.3
+
+optimizer:
+  name: adam
+  lr: 0.001
+  weight_decay: 0.0001
+
+scheduler:
+  name: cosine              # CosineAnnealingLR over all epochs
+
+loss:
+  class_weighted: true      # inverse-frequency class weights against the 10x class imbalance
+
+optimization:
+  calibration_images: 1024  # training images used to calibrate static INT8 quantization
+  prune_ratio: 0.5          # fraction of conv channels removed by structured pruning
+  finetune_epochs: 3        # fine-tuning epochs after pruning
+  finetune_lr: 0.0005
+
+benchmark:
+  warmup: 10                # discarded warm-up calls
+  runs: 100                 # timed single-image calls; the median is reported (same protocol as Labs 1/3)
+
+constraints:                # targets from the proposal (lab06/proposal.md)
+  macro_f1: 0.93
+  accuracy: 0.95
+  latency_ms: 50
+  size_mb: 5
+
+mlflow:
+  tracking_dir: project/mlflow_runs
+  experiment: project-gtsrb

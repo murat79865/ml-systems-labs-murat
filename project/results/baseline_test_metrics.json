@@ -1,0 +1,90 @@
+{
+  "test_images": 12630,
+  "accuracy": 0.977513855898654,
+  "macro_f1": 0.9692624922586812,
+  "errors": 284,
+  "worst_classes": [
+    {
+      "class_id": 21,
+      "name": "Double curve",
+      "support": 90,
+      "precision": 0.9024,
+      "recall": 0.8222,
+      "f1": 0.8605
+    },
+    {
+      "class_id": 40,
+      "name": "Roundabout mandatory",
+      "support": 90,
+      "precision": 0.8681,
+      "recall": 0.8778,
+      "f1": 0.8729
+    },
+    {
+      "class_id": 27,
+      "name": "Pedestrians",
+      "support": 60,
+      "precision": 0.7792,
+      "recall": 1.0,
+      "f1": 0.8759
+    },
+    {
+      "class_id": 18,
+      "name": "General caution",
+      "support": 390,
+      "precision": 0.9738,
+      "recall": 0.8564,
+      "f1": 0.9113
+    },
+    {
+      "class_id": 20,
+      "name": "Dangerous curve right",
+      "support": 90,
+      "precision": 0.8411,
+      "recall": 1.0,
+      "f1": 0.9137
+    }
+  ],
+  "most_confused_pairs": [
+    {
+      "true": "Priority road",
+      "predicted": "Yield",
+      "count": 20
+    },
+    {
+      "true": "General caution",
+      "predicted": "Pedestrians",
+      "count": 15
+    },
+    {
+      "true": "General caution",
+      "predicted": "Road work",
+      "count": 15
+    },
+    {
+      "true": "Double curve",
+      "predicted": "Wild animals crossing",
+      "count": 14
+    },
+    {
+      "true": "Speed limit 50",
+      "predicted": "Speed limit 30",
+      "count": 14
+    },
+    {
+      "true": "Speed limit 70",
+      "predicted": "Speed limit 30",
+      "count": 11
+    },
+    {
+      "true": "Priority road",
+      "predicted": "End of all limits",
+      "count": 10
+    },
+    {
+      "true": "Keep right",
+      "predicted": "Roundabout mandatory",
+      "count": 10
+    }
+  ]
+}

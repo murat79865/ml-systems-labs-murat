@@ -1,0 +1,22 @@
+{
+  "prune_ratio": 0.5,
+  "channels_before": [
+    32,
+    32,
+    64,
+    64,
+    128
+  ],
+  "channels_after": [
+    16,
+    16,
+    32,
+    32,
+    64
+  ],
+  "params_before": 675339,
+  "params_after": 308763,
+  "test_macro_f1_before_finetune": 0.00490218364351652,
+  "test_accuracy_before_finetune": 0.007205067300079177,
+  "finetune_epochs": 3
+}
