@@ -1,0 +1,4 @@
+model,params,test_acc,macs,b1_median_ms,b1_p95_ms,b256_median_ms,throughput_img_s,dense_kb,gzip_kb,sparse_csr_kb,epochs,train_seconds,train_energy_wh,agreement_with_teacher
+teacher (baseline),962926,0.9218,4782264,0.3079,0.3268,35.1221,7288.8476,3763.9,3496.5,11288.8,8,146.7,1.6294,
+student_plain,99550,0.9105,1110744,0.2086,0.2177,15.8127,16189.5185,391.4,363.6,1171.1,10,74.5,0.8364,0.9389
+student_kd,99550,0.9063,1110744,0.2075,0.2162,15.8187,16183.3268,391.4,363.2,1171.1,10,78.0,0.872,0.9463

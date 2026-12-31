@@ -1,0 +1,4 @@
+filters_removed,conv1_filters,conv2_filters,params,params_removed_fraction,acc_before_finetune,acc_after_finetune,drop_vs_baseline,finetune_seconds
+0.1,29,58,871396,0.0951,0.9174,0.9265,-0.0047,51.2
+0.25,24,48,719566,0.2527,0.9004,0.9233,-0.0015,44.1
+0.5,16,32,478510,0.5031,0.8282,0.9192,0.0026,27.0

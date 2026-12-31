@@ -1,0 +1,31 @@
+{
+  "shape": [
+    32,
+    64,
+    300
+  ],
+  "params": 962926,
+  "test_acc": 0.9218,
+  "test_loss": 0.23058179473876952,
+  "epochs": 8,
+  "macs": 4782264,
+  "dense_kb": 3763.9375,
+  "gzip_kb": 3496.501953125,
+  "sparse_csr_kb": 11288.849609375,
+  "b1_median_ms": 0.291450007352978,
+  "b1_p95_ms": 0.35476501798257226,
+  "b256_median_ms": 35.4267000220716,
+  "throughput_img_s": 7226.18815301754,
+  "train_energy": {
+    "label": "train-baseline",
+    "seconds": 152.2337172999978,
+    "energy_kwh": 0.0016294394061119343,
+    "cpu_energy_kwh": 0.0009515156254172319,
+    "ram_energy_kwh": 0.00024935260450470546,
+    "emissions_kg": 0.0006739410266861144,
+    "cpu_power_w": 22.5,
+    "ram_power_w": 5.8999457359313965,
+    "method": "CodeCarbon (offline, TUR grid)"
+  },
+  "train_seconds": 146.68714819999877
+}

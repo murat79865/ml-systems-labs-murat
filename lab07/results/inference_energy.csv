@@ -1,0 +1,6 @@
+model,images,seconds,energy_wh,j_per_1000_images,cpu_power_w,method
+baseline,100000,13.94,0.15007787310160364,5.4028034316577305,22.5,"CodeCarbon (offline, TUR grid)"
+pruned_best,100000,14.58,0.1564116177074326,5.630818237467573,22.5,"CodeCarbon (offline, TUR grid)"
+structured_p50,100000,6.48,0.0693287314661827,2.495834332782577,22.5,"CodeCarbon (offline, TUR grid)"
+student_plain,100000,5.87,0.06303755737529293,2.2693520655105455,22.5,"CodeCarbon (offline, TUR grid)"
+student_kd,100000,5.94,0.06421265596929938,2.311655614894778,22.5,"CodeCarbon (offline, TUR grid)"

@@ -1,0 +1,6 @@
+model,kind,test_acc,data,params,nonzero_params,dense_kb,gzip_kb,macs_dense,macs_effective,b1_median_ms,throughput_img_s,train_energy_wh_total,infer_j_per_1000
+baseline,baseline,0.9218,"55,000 labelled images x 8 epochs",962926,962926,3763.9,3496.5,4782264,4782264,0.3463,6924,1.6294,5.4028
+pruned_best,unstructured-global,0.9178,"baseline + 55,000 x 3 fine-tuning epochs",962926,48532,3763.9,420.2,4782264,1052682,0.3232,6797,2.3039,5.6308
+structured_p50,structured,0.9192,"baseline + 55,000 x 3 fine-tuning epochs",478510,478510,1871.7,1741.8,1489464,1489464,0.2172,14943,1.9305,2.4958
+student_plain,student,0.9105,"55,000 labelled images x 10 epochs",99550,99550,391.4,363.6,1110744,1110744,0.2037,16406,0.8364,2.2694
+student_kd,student,0.9063,"55,000 images x 10 epochs + teacher soft labels (needs the trained teacher)",99550,99550,391.4,363.2,1110744,1110744,0.1634,16777,2.5014,2.3117

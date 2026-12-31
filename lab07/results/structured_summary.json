@@ -1,0 +1,38 @@
+{
+  "baseline_acc": 0.9218,
+  "finetune_energy": {
+    "0.1": {
+      "label": "finetune-structured-0.1",
+      "seconds": 53.13959739997517,
+      "energy_kwh": 0.00057109984274413,
+      "cpu_energy_kwh": 0.000332182976603508,
+      "ram_energy_kwh": 8.707341133261257e-05,
+      "emissions_kg": 0.00023620860825850038,
+      "cpu_power_w": 22.5,
+      "ram_power_w": 5.8999457359313965,
+      "method": "CodeCarbon (offline, TUR grid)"
+    },
+    "0.25": {
+      "label": "finetune-structured-0.25",
+      "seconds": 45.78442899999209,
+      "energy_kwh": 0.0004919511084223013,
+      "cpu_energy_kwh": 0.0002862578511238098,
+      "ram_energy_kwh": 7.498981940248428e-05,
+      "emissions_kg": 0.0002034724542967891,
+      "cpu_power_w": 22.5,
+      "ram_power_w": 5.8999457359313965,
+      "method": "CodeCarbon (offline, TUR grid)"
+    },
+    "0.5": {
+      "label": "finetune-structured-0.5",
+      "seconds": 28.000358499935828,
+      "energy_kwh": 0.0003010777699388657,
+      "cpu_energy_kwh": 0.0001751112625002861,
+      "ram_energy_kwh": 4.583449888857501e-05,
+      "emissions_kg": 0.00012452666888002468,
+      "cpu_power_w": 22.5,
+      "ram_power_w": 5.8999457359313965,
+      "method": "CodeCarbon (offline, TUR grid)"
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "baseline": {
+    "file": "baseline.pt",
+    "c1": 32,
+    "c2": 64,
+    "hidden": 300,
+    "kind": "baseline",
+    "test_acc": 0.9218,
+    "sparsity": 0.0
+  },
+  "global_s50": {
+    "file": "global_s50.pt",
+    "c1": 32,
+    "c2": 64,
+    "hidden": 300,
+    "kind": "unstructured-global",
+    "sparsity": 0.5,
+    "test_acc": 0.927
+  },
+  "global_s90": {
+    "file": "global_s90.pt",
+    "c1": 32,
+    "c2": 64,
+    "hidden": 300,
+    "kind": "unstructured-global",
+    "sparsity": 0.9,
+    "test_acc": 0.9246
+  },
+  "global_s95": {
+    "file": "global_s95.pt",
+    "c1": 32,
+    "c2": 64,
+    "hidden": 300,
+    "kind": "unstructured-global",
+    "sparsity": 0.95,
+    "test_acc": 0.9178
+  },
+  "pruned_best": {
+    "file": "pruned_best.pt",
+    "c1": 32,
+    "c2": 64,
+    "hidden": 300,
+    "kind": "unstructured-global",
+    "sparsity": 0.95,
+    "test_acc": 0.9178
+  },
+  "structured_p10": {
+    "file": "structured_p10.pt",
+    "c1": 29,
+    "c2": 58,
+    "hidden": 300,
+    "kind": "structured",
+    "filters_removed": 0.1,
+    "test_acc": 0.9265
+  },
+  "structured_p25": {
+    "file": "structured_p25.pt",
+    "c1": 24,
+    "c2": 48,
+    "hidden": 300,
+    "kind": "structured",
+    "filters_removed": 0.25,
+    "test_acc": 0.9233
+  },
+  "structured_p50": {
+    "file": "structured_p50.pt",
+    "c1": 16,
+    "c2": 32,
+    "hidden": 300,
+    "kind": "structured",
+    "filters_removed": 0.5,
+    "test_acc": 0.9192
+  },
+  "student_plain": {
+    "file": "student_plain.pt",
+    "c1": 16,
+    "c2": 32,
+    "hidden": 60,
+    "kind": "student",
+    "distilled": false,
+    "T": null,
+    "alpha": null,
+    "test_acc": 0.9105
+  },
+  "student_kd": {
+    "file": "student_kd.pt",
+    "c1": 16,
+    "c2": 32,
+    "hidden": 60,
+    "kind": "student",
+    "distilled": true,
+    "T": 4.0,
+    "alpha": 0.5,
+    "test_acc": 0.9063
+  }
+}

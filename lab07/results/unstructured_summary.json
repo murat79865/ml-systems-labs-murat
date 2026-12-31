@@ -1,0 +1,15 @@
+{
+  "baseline_acc": 0.9218,
+  "pruned_best_sparsity": 0.95,
+  "finetune_energy_global_0.9": {
+    "label": "finetune-global-0.9",
+    "seconds": 60.76675690000411,
+    "energy_kwh": 0.0006744300566551628,
+    "cpu_energy_kwh": 0.00037985525280237204,
+    "ram_energy_kwh": 9.937659213880325e-05,
+    "emissions_kg": 0.0002789462947227453,
+    "cpu_power_w": 22.5,
+    "ram_power_w": 5.8999457359313965,
+    "method": "CodeCarbon (offline, TUR grid)"
+  }
+}
