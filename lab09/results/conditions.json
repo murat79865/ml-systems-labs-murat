@@ -1,0 +1,17 @@
+{
+  "cpu": "11th Gen Intel(R) Core(TM) i5-11260H @ 2.60GHz",
+  "physical_cores": 6,
+  "logical_cpus": 12,
+  "ram_gb": 15.73,
+  "os": "Windows 10",
+  "python": "3.11.8",
+  "torch": "2.3.1+cpu",
+  "torch_threads_default": 6,
+  "on_ac_power": true,
+  "battery_percent": 0,
+  "cpu_load_percent_5s_before": 0.3,
+  "running_processes": 256,
+  "cpu_freq_mhz_current": 2611.0,
+  "cpu_freq_mhz_max": 2611.0,
+  "time": "2026-12-31 03:55:01"
+}

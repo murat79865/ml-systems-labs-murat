@@ -1,0 +1,13 @@
+# Published CPU specifications used for the roofline (Intel ARK). Peak FP32 = cores x base clock x 32 FLOP/cycle
+# (two 256-bit FMA pipes, or one 512-bit on Tiger Lake: 8 lanes x 2 FLOP x 2 = 32 FP32 FLOP per cycle).
+# Memory: DDR4-3200, 2 channels = 2 x 8 B x 3.2 GT/s = 51.2 GB/s.
+flop_per_cycle_fp32: 32
+cpus:
+  "i5-11400H":  {cores: 6, base_ghz: 2.7, turbo_ghz: 4.5, mem_bw_gbs: 51.2, source: "ark.intel.com/content/www/us/en/ark/products/213805.html"}
+  "i5-11260H":  {cores: 6, base_ghz: 2.6, turbo_ghz: 4.4, mem_bw_gbs: 51.2, source: "ark.intel.com (i5-11260H)"}
+  "i5-11500H":  {cores: 6, base_ghz: 2.9, turbo_ghz: 4.6, mem_bw_gbs: 51.2, source: "ark.intel.com (i5-11500H)"}
+  "i7-11600H":  {cores: 6, base_ghz: 2.9, turbo_ghz: 4.6, mem_bw_gbs: 51.2, source: "ark.intel.com (i7-11600H)"}
+  "i7-11800H":  {cores: 8, base_ghz: 2.3, turbo_ghz: 4.6, mem_bw_gbs: 51.2, source: "ark.intel.com (i7-11800H)"}
+  "i7-11850H":  {cores: 8, base_ghz: 2.5, turbo_ghz: 4.8, mem_bw_gbs: 51.2, source: "ark.intel.com (i7-11850H)"}
+# fallback when the CPU is not listed: cores from psutil, clock from the CPU name ("@ x.xx GHz") or psutil max
+# frequency, 51.2 GB/s assumed (stated in the report)

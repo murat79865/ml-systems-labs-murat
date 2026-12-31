@@ -1,0 +1,16 @@
+{
+  "peak": {
+    "cpu": "11th Gen Intel(R) Core(TM) i5-11260H @ 2.60GHz",
+    "matched": "i5-11260H",
+    "cores": 6,
+    "base_ghz": 2.6,
+    "turbo_ghz": 4.4,
+    "peak_gflops_base": 499.20000000000005,
+    "peak_gflops_turbo": 844.8000000000001,
+    "mem_bw_gbs": 51.2,
+    "source": "ark.intel.com (i5-11260H)",
+    "flop_per_cycle": 32,
+    "estimated": false
+  },
+  "ridge_flop_per_byte": 9.750000000000002
+}

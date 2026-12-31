@@ -1,0 +1,44 @@
+{
+  "runs_per_runtime": 5,
+  "calls_per_run": 100,
+  "median_ms": {
+    "PyTorch": 0.2874999772757292,
+    "ONNX Runtime": 0.05889998283237219
+  },
+  "run_medians_ms": {
+    "PyTorch": [
+      0.2968000480905175,
+      0.2852499601431191,
+      0.29420002829283476,
+      0.29939995147287846,
+      0.2812499296851456
+    ],
+    "ONNX Runtime": [
+      0.058399979025125504,
+      0.058399979025125504,
+      0.07770000956952572,
+      0.059049983974546194,
+      0.058699981309473515
+    ]
+  },
+  "run_to_run_spread_ms": {
+    "PyTorch": 0.01815002178773284,
+    "ONNX Runtime": 0.019300030544400215
+  },
+  "cv_of_run_medians": {
+    "PyTorch": 0.026685705013433775,
+    "ONNX Runtime": 0.13657692942069535
+  },
+  "difference_of_medians_ms": 0.228599994443357,
+  "speedup_ort_vs_pytorch": 4.881155536054171,
+  "bootstrap_ci95_ms": [
+    0.22745004389435053,
+    0.23170001804828644
+  ],
+  "mann_whitney_u": 250000.0,
+  "p_value": 5.716382220919537e-165,
+  "gap_exceeds_run_to_run_spread": true,
+  "ci_excludes_zero": true,
+  "significant": true,
+  "onnxruntime": "1.18.0"
+}

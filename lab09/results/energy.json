@@ -1,0 +1,52 @@
+{
+  "rows": [
+    {
+      "run": "training: student CNN, 3 epochs x 55,000 images",
+      "seconds": 20.07,
+      "energy_kwh": 0.00021454133249633123,
+      "cpu_energy_kwh": 0.00012551975399255753,
+      "ram_energy_kwh": 3.288042247979263e-05,
+      "cpu_power_w": 22.5,
+      "ram_power_w": 5.8999457359313965,
+      "emissions_kg_co2eq": 8.873493874448008e-05,
+      "grid_intensity_g_per_kwh": 413.603,
+      "country": "Turkey",
+      "codecarbon_version": "2.4.2",
+      "cpu_model": "11th Gen Intel(R) Core(TM) i5-11260H @ 2.60GHz",
+      "tracking_mode": "machine"
+    },
+    {
+      "run": "inference: baseline, 10,000 images at batch 1",
+      "seconds": 3.28,
+      "energy_kwh": 3.51286012027734e-05,
+      "cpu_energy_kwh": 2.0590914785861967e-05,
+      "ram_energy_kwh": 5.399345772878803e-06,
+      "cpu_power_w": 22.5,
+      "ram_power_w": 5.8999457359313965,
+      "emissions_kg_co2eq": 1.4529294843270688e-05,
+      "grid_intensity_g_per_kwh": 413.603,
+      "country": "Turkey",
+      "codecarbon_version": "2.4.2",
+      "cpu_model": "11th Gen Intel(R) Core(TM) i5-11260H @ 2.60GHz",
+      "tracking_mode": "machine",
+      "energy_per_image_j": 0.012646296432998425
+    },
+    {
+      "run": "inference: baseline, 10,000 images at batch 256",
+      "seconds": 1.34,
+      "energy_kwh": 1.4393423061128077e-05,
+      "cpu_energy_kwh": 8.369582891464233e-06,
+      "ram_energy_kwh": 2.1946704396452785e-06,
+      "cpu_power_w": 22.5,
+      "ram_power_w": 5.8999457359313965,
+      "emissions_kg_co2eq": 5.953162958351756e-06,
+      "grid_intensity_g_per_kwh": 413.603,
+      "country": "Turkey",
+      "codecarbon_version": "2.4.2",
+      "cpu_model": "11th Gen Intel(R) Core(TM) i5-11260H @ 2.60GHz",
+      "tracking_mode": "machine",
+      "energy_per_image_j": 0.005181632302006108
+    }
+  ],
+  "images_inferred": 10000
+}
