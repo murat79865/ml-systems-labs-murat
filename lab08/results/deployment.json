@@ -1,0 +1,51 @@
+{
+  "Cloud": {
+    "variant": "static quant",
+    "precision": "int8",
+    "effective_params": 962926,
+    "test_acc": 0.9218,
+    "size_kb": 955.7,
+    "gzip_kb": 866.6,
+    "b1_median_ms": 0.3084,
+    "b256_median_ms": 9.282,
+    "throughput_img_s": 27579
+  },
+  "Edge": {
+    "variant": "baseline",
+    "precision": "fp32",
+    "effective_params": 962926,
+    "test_acc": 0.9218,
+    "size_kb": 3764.1,
+    "gzip_kb": 3496.6,
+    "b1_median_ms": 0.2977,
+    "b256_median_ms": 34.386,
+    "throughput_img_s": 7445
+  },
+  "Mobile": {
+    "variant": "pruned + quant",
+    "precision": "int8",
+    "effective_params": 48532,
+    "test_acc": 0.9201,
+    "size_kb": 955.7,
+    "gzip_kb": 102.7,
+    "b1_median_ms": 0.3947,
+    "b256_median_ms": 9.412,
+    "throughput_img_s": 27198
+  },
+  "TinyML": {
+    "variant": "distilled + quant",
+    "precision": "int8",
+    "effective_params": 99550,
+    "test_acc": 0.9062,
+    "size_kb": 107.3,
+    "gzip_kb": 92.0,
+    "b1_median_ms": 0.2843,
+    "b256_median_ms": 6.36,
+    "throughput_img_s": 40253
+  },
+  "rules": {
+    "best_accuracy": 0.9227,
+    "tie_floor": 0.9207,
+    "one_point_floor": 0.9127
+  }
+}

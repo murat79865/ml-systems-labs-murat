@@ -1,0 +1,18 @@
+{
+  "os": "Windows 10",
+  "cpu": "11th Gen Intel(R) Core(TM) i5-11260H @ 2.60GHz",
+  "machine": "AMD64",
+  "physical_cores": 6,
+  "logical_cpus": 12,
+  "total_ram_gb": 15.73,
+  "python": "3.11.8",
+  "torch": "2.3.1+cpu",
+  "torch_threads": 6,
+  "quantized_engine": "x86",
+  "supported_engines": [
+    "none",
+    "onednn",
+    "x86",
+    "fbgemm"
+  ]
+}

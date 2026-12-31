@@ -1,0 +1,4 @@
+variant,backend,test_acc,size_kb,b1_median_ms,b1_p95_ms,b256_median_ms,throughput_img_s
+fp32 baseline,-,0.9218,3764.1,0.3055,0.4122,34.945,7326
+dynamic int8 (Linear only),fbgemm,0.9227,1000.4,0.4311,0.4594,34.083,7511
+static int8 (all layers),fbgemm,0.9218,955.7,0.306,0.3636,9.32,27468

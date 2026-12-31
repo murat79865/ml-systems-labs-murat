@@ -1,0 +1,7 @@
+calibration_set,images,test_acc
+500 random training images (representative),500,0.9218
+500 images of one class (T-shirt/top),500,0.923
+500 random-noise images (same mean/std),500,0.9219
+10 random training images,10,0.9229
+500 training images at a quarter of their intensity (too dark),500,0.8788
+500 all-black images,500,0.8728

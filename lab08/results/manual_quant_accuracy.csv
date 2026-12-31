@@ -1,0 +1,8 @@
+bits,scaling,test_acc
+32,fp32 (no quantization),0.9218
+8,per-tensor,0.9225
+8,per-channel,0.9221
+4,per-tensor,0.9169
+4,per-channel,0.92
+2,per-tensor,0.1672
+2,per-channel,0.159

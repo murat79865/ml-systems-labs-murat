@@ -1,0 +1,4 @@
+model,opset,onnx_kb,max_abs_diff,mean_abs_diff,within_1e-4,same_argmax,acc_pytorch,acc_onnxruntime,pytorch_b1_ms,ort_b1_ms,pytorch_b256_ms,ort_b256_ms,ort_version
+baseline,17,3762.8,1.14e-05,7.34e-07,True,1.0000,0.9218,0.9218,0.3703,0.1072,35.102,9.959,1.18.0
+student_kd,17,390.2,1.14e-05,8.33e-07,True,1.0000,0.9063,0.9063,0.2305,0.0507,15.336,2.405,1.18.0
+structured_p50,17,1870.5,1.14e-05,8.76e-07,True,1.0000,0.9192,0.9192,0.262,0.0623,15.831,3.318,1.18.0

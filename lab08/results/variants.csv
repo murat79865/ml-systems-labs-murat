@@ -1,0 +1,9 @@
+variant,precision,effective_params,test_acc,size_kb,gzip_kb,b1_median_ms,b256_median_ms,throughput_img_s
+baseline,fp32,962926,0.9218,3764.1,3496.6,0.2977,34.386,7445
+pruned (global 95% sparse),fp32,48532,0.9178,3764.1,420.4,0.3197,34.833,7349
+distilled student,fp32,99550,0.9063,391.6,363.3,0.1966,15.231,16808
+dynamic quant,int8 Linear,962926,0.9227,1000.4,742.4,0.4044,32.448,7890
+static quant,int8,962926,0.9218,955.7,866.6,0.3084,9.282,27579
+pruned + quant,int8,48532,0.9201,955.7,102.7,0.3947,9.412,27198
+distilled + quant,int8,99550,0.9062,107.3,92.0,0.2843,6.36,40253
+structured 50% + quant,int8,478510,0.9194,481.8,438.8,0.2993,6.826,37506
