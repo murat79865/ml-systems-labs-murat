@@ -1,0 +1,57 @@
+{
+  "duration": "30s",
+  "server": "uvicorn, 1 worker",
+  "offline_same_model": {
+    "p50_ms": 0.03700004890561104,
+    "p95_ms": 0.039119948633015156,
+    "p99_ms": 0.04138907999731605
+  },
+  "lab09": {
+    "baseline_pytorch_p50_ms": 0.2874999772757292,
+    "baseline_ort_p50_ms": 0.05889998283237219,
+    "baseline_pytorch_p95_ms": 0.30756001360714436,
+    "baseline_pytorch_p99_ms": 0.3392570163123313
+  },
+  "rows": [
+    {
+      "users": 1,
+      "requests": 12812,
+      "failures": 0,
+      "requests_per_s": 441.6,
+      "p50_ms": 2.0,
+      "p95_ms": 3.0,
+      "p99_ms": 3.0,
+      "mean_ms": 2.22
+    },
+    {
+      "users": 10,
+      "requests": 22336,
+      "failures": 0,
+      "requests_per_s": 769.4,
+      "p50_ms": 13.0,
+      "p95_ms": 15.0,
+      "p99_ms": 17.0,
+      "mean_ms": 12.78
+    },
+    {
+      "users": 50,
+      "requests": 21013,
+      "failures": 0,
+      "requests_per_s": 724.1,
+      "p50_ms": 68.0,
+      "p95_ms": 74.0,
+      "p99_ms": 89.0,
+      "mean_ms": 68.63
+    },
+    {
+      "users": 100,
+      "requests": 20754,
+      "failures": 0,
+      "requests_per_s": 714.0,
+      "p50_ms": 140.0,
+      "p95_ms": 150.0,
+      "p99_ms": 170.0,
+      "mean_ms": 138.44
+    }
+  ]
+}

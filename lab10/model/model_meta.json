@@ -1,0 +1,48 @@
+{
+  "name": "fashion-mnist-student-kd",
+  "version": "1.0-722272e0",
+  "file": "model.onnx",
+  "sha256": "722272e0465121d2e31788a00cba33c56c12d33357affcb9f55c4dd3d8a15227",
+  "source": "lab07 student_kd (distilled, 99,550 params) -> lab08 ONNX export (opset 17)",
+  "input_schema": {
+    "name": "image",
+    "shape": [
+      28,
+      28
+    ],
+    "dtype": "float32",
+    "range": [
+      0.0,
+      1.0
+    ],
+    "meaning": "grayscale pixel / 255; the service normalises with mean/std below"
+  },
+  "output_schema": {
+    "name": "probabilities",
+    "shape": [
+      10
+    ],
+    "dtype": "float32",
+    "sums_to": 1.0,
+    "classes": [
+      "T-shirt/top",
+      "Trouser",
+      "Pullover",
+      "Dress",
+      "Coat",
+      "Sandal",
+      "Shirt",
+      "Sneaker",
+      "Bag",
+      "Ankle boot"
+    ]
+  },
+  "normalisation": {
+    "mean": 0.286,
+    "std": 0.353
+  },
+  "lab08_test_accuracy": 0.9063,
+  "regression_threshold": 0.8863,
+  "regression_rule": "accuracy on tests/data/fixed_1000.npz >= Lab 8 accuracy - 0.02",
+  "baseline_onnx_ms_lab08": 0.0507
+}

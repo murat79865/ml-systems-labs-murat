@@ -1,0 +1,3 @@
+# load-test request logs (tens of thousands of lines) are not versioned; logs/ (monitoring demo) is
+logs_loadtest/
+results_quick/

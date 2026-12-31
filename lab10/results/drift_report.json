@@ -1,0 +1,128 @@
+{
+  "reference": {
+    "n": 55000,
+    "mean": 0.28556570410728455,
+    "std": 0.12596841156482697
+  },
+  "rules": {
+    "ks_p_alert": 0.01,
+    "psi_alert": 0.2,
+    "retrain_drift_days": 3,
+    "retrain_accuracy_drop": 0.05
+  },
+  "days": [
+    {
+      "day": "day 1",
+      "simulated_shift": false,
+      "requests": 200,
+      "mean_input_intensity": 0.2873,
+      "ks_statistic": 0.0458,
+      "ks_p_value": "7.804e-01",
+      "psi": 0.0286,
+      "alert": false,
+      "accuracy": 0.855,
+      "mean_confidence": 0.9302
+    },
+    {
+      "day": "day 2",
+      "simulated_shift": false,
+      "requests": 200,
+      "mean_input_intensity": 0.3017,
+      "ks_statistic": 0.0713,
+      "ks_p_value": "2.518e-01",
+      "psi": 0.0356,
+      "alert": false,
+      "accuracy": 0.9,
+      "mean_confidence": 0.9314
+    },
+    {
+      "day": "day 3",
+      "simulated_shift": true,
+      "requests": 200,
+      "mean_input_intensity": 0.444,
+      "ks_statistic": 0.5898,
+      "ks_p_value": "1.790e-66",
+      "psi": 6.476,
+      "alert": true,
+      "accuracy": 0.785,
+      "mean_confidence": 0.7432
+    },
+    {
+      "day": "day 4",
+      "simulated_shift": true,
+      "requests": 200,
+      "mean_input_intensity": 0.4468,
+      "ks_statistic": 0.6274,
+      "ks_p_value": "2.807e-76",
+      "psi": 7.5569,
+      "alert": true,
+      "accuracy": 0.755,
+      "mean_confidence": 0.7089
+    },
+    {
+      "day": "day 5",
+      "simulated_shift": true,
+      "requests": 200,
+      "mean_input_intensity": 0.4452,
+      "ks_statistic": 0.5878,
+      "ks_p_value": "5.668e-66",
+      "psi": 6.4925,
+      "alert": true,
+      "accuracy": 0.735,
+      "mean_confidence": 0.7247
+    }
+  ],
+  "policy": {
+    "retrain": true,
+    "reason": "accuracy 0.8550 more than 5% below 0.9063",
+    "day": "day 1"
+  },
+  "policy_without_labels": {
+    "retrain": true,
+    "reason": "drift alert on 3 consecutive days",
+    "day": "day 5"
+  },
+  "deployed_accuracy": 0.9063,
+  "logged_requests": 1000,
+  "alerts": [
+    {
+      "time": "2026-12-31T04:00:27",
+      "type": "drift",
+      "day": "day 3",
+      "feature": "mean pixel intensity",
+      "ks_statistic": 0.5898,
+      "ks_p_value": 1.7902949161783472e-66,
+      "psi": 6.476,
+      "reason": "KS p < 0.01 PSI > 0.2",
+      "window_requests": 200
+    },
+    {
+      "time": "2026-12-31T04:00:27",
+      "type": "drift",
+      "day": "day 4",
+      "feature": "mean pixel intensity",
+      "ks_statistic": 0.6274,
+      "ks_p_value": 2.807131452104553e-76,
+      "psi": 7.5569,
+      "reason": "KS p < 0.01 PSI > 0.2",
+      "window_requests": 200
+    },
+    {
+      "time": "2026-12-31T04:00:28",
+      "type": "drift",
+      "day": "day 5",
+      "feature": "mean pixel intensity",
+      "ks_statistic": 0.5878,
+      "ks_p_value": 5.668430033171505e-66,
+      "psi": 6.4925,
+      "reason": "KS p < 0.01 PSI > 0.2",
+      "window_requests": 200
+    },
+    {
+      "time": "2026-12-31T04:00:28",
+      "type": "retrain",
+      "day": "day 1",
+      "reason": "accuracy 0.8550 more than 5% below 0.9063"
+    }
+  ]
+}

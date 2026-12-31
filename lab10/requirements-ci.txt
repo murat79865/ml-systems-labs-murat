@@ -1,0 +1,7 @@
+# Dependencies of the Lab 10 service and its tests (pinned to the course stack; no PyTorch needed: ONNX Runtime serves the model)
+numpy==1.26.4
+scipy==1.13.1
+onnxruntime==1.18.0
+fastapi==0.111.0
+httpx==0.27.0
+pytest==8.2.2

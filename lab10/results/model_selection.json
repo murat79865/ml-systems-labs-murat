@@ -1,0 +1,27 @@
+{
+  "selected": "student_kd (ONNX)",
+  "lab08_accuracy": 0.9063,
+  "regression_threshold": 0.8863,
+  "alternatives": {
+    "baseline": {
+      "acc": 0.9218,
+      "ort_b1_ms": 0.1072,
+      "onnx_kb": 3762.8
+    },
+    "student_kd": {
+      "acc": 0.9063,
+      "ort_b1_ms": 0.0507,
+      "onnx_kb": 390.2
+    },
+    "structured_p50": {
+      "acc": 0.9192,
+      "ort_b1_ms": 0.0623,
+      "onnx_kb": 1870.5
+    }
+  },
+  "reference_means": {
+    "n": 55000,
+    "mean": 0.28556570410728455,
+    "std": 0.12596841156482697
+  }
+}

@@ -1,0 +1,4 @@
+{"time": "2026-12-31T04:00:27", "type": "drift", "day": "day 3", "feature": "mean pixel intensity", "ks_statistic": 0.5898, "ks_p_value": 1.7902949161783472e-66, "psi": 6.476, "reason": "KS p < 0.01 PSI > 0.2", "window_requests": 200}
+{"time": "2026-12-31T04:00:27", "type": "drift", "day": "day 4", "feature": "mean pixel intensity", "ks_statistic": 0.6274, "ks_p_value": 2.807131452104553e-76, "psi": 7.5569, "reason": "KS p < 0.01 PSI > 0.2", "window_requests": 200}
+{"time": "2026-12-31T04:00:28", "type": "drift", "day": "day 5", "feature": "mean pixel intensity", "ks_statistic": 0.5878, "ks_p_value": 5.668430033171505e-66, "psi": 6.4925, "reason": "KS p < 0.01 PSI > 0.2", "window_requests": 200}
+{"time": "2026-12-31T04:00:28", "type": "retrain", "day": "day 1", "reason": "accuracy 0.8550 more than 5% below 0.9063"}
